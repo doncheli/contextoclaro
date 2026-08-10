@@ -23,7 +23,11 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "terremotovzla.contextoclaro.com" }], "destination": "https://terremotoco.contextoclaro.com/:path*", "permanent": true }
+  ],
   "rewrites": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "terremotoco.contextoclaro.com" }], "destination": "/terremoto/index.html" },
     { "source": "/sitemap.xml", "destination": "https://sbtqtzqpoejeojfnajpu.supabase.co/functions/v1/sitemap?type=main" },
     { "source": "/sitemap-news.xml", "destination": "https://sbtqtzqpoejeojfnajpu.supabase.co/functions/v1/sitemap?type=news" },
     { "source": "/rss.xml", "destination": "https://sbtqtzqpoejeojfnajpu.supabase.co/functions/v1/sitemap?type=rss" },

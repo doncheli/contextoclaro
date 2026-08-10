@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Terremoto Colombia — Personas Desaparecidas | Contexto Claro</title>
+<meta name="description" content="Registro humanitario abierto de personas desaparecidas tras un terremoto en Colombia. Reporta, busca y confirma si tu familiar fue encontrado." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://terremotoco.contextoclaro.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Terremoto Colombia — Personas Desaparecidas" />
+<meta property="og:description" content="Registro humanitario abierto: reporta, busca y confirma si tu familiar fue encontrado tras un terremoto en Colombia." />
+<meta property="og:url" content="https://terremotoco.contextoclaro.com/" />
+<meta property="og:locale" content="es_CO" />
+<meta name="theme-color" content="#0a1628" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1628'/%3E%3Cpath d='M5 18 L11 18 L14 9 L19 25 L22 15 L25 15' fill='none' stroke='%23e8b53a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --navy:#0a1628; --navy2:#0f2036; --panel:#11243d; --line:#21304a;
+    --cream:#f0e8d8; --muted:#9fb0c4; --muted2:#7c8aa0;
+    --gold:#e8b53a; --red:#e0574f; --green:#4ec07f; --amber:#e8a33a; --gray:#8493a8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--navy);color:var(--cream);font-family:'Helvetica Neue',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--gold);text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* Barra de emergencia */
+  .emerg{background:linear-gradient(90deg,#7a1f1c,#b8332c);color:#fff;font-size:13.5px;font-weight:600}
+  .emerg .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;padding:8px 18px;text-align:center}
+  .emerg b{color:#ffe7b0}
+
+  /* Encabezado */
+  header.top{border-bottom:1px solid var(--line);background:rgba(10,22,40,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:30}
+  header.top .wrap{display:flex;align-items:center;gap:14px;padding:13px 18px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+  .brand>div{min-width:0}
+  .logo{width:40px;height:40px;border-radius:9px;background:var(--navy2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+  .brand h1{font-size:17px;font-weight:800;letter-spacing:-.2px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand p{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header.top .cta{margin-left:auto;flex:none}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--navy2);color:var(--cream);padding:11px 16px;border-radius:10px;font-weight:700;font-size:14.5px;transition:.15s;white-space:nowrap}
+  .btn:hover{border-color:var(--gold)}
+  .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#0a1628}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:8px 12px;font-size:13px;border-radius:8px}
+  .btn.block{width:100%;justify-content:center}
+
+  /* Hero */
+  .hero{padding:30px 0 12px}
+  .hero h2{font-size:clamp(26px,4.4vw,40px);font-weight:800;letter-spacing:-.6px;line-height:1.05}
+  .hero h2 .r{color:var(--red)}
+  .hero p.lead{color:var(--muted);font-size:16px;margin-top:9px;max-width:760px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 6px}
+  .stat{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+  .stat .n{font-size:30px;font-weight:800;line-height:1}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:5px;font-weight:600}
+  .stat.s-missing .n{color:var(--amber)} .stat.s-safe .n{color:var(--green)}
+  .stat.s-dec .n{color:var(--gray)} .stat.s-total .n{color:var(--gold)}
+
+  /* Controles */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 14px}
+  .search{flex:1;min-width:220px;display:flex;align-items:center;gap:9px;background:var(--navy2);border:1px solid var(--line);border-radius:10px;padding:0 13px}
+  .search input{flex:1;background:none;border:0;color:var(--cream);font-size:16px;padding:12px 0;outline:none;min-width:0}
+  .search input::placeholder{color:var(--muted2)}
+  .tabs{display:flex;gap:7px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--navy2);color:var(--muted);padding:9px 13px;border-radius:999px;font-size:13px;font-weight:700}
+  .tab[aria-selected="true"]{background:var(--cream);color:#0a1628;border-color:var(--cream)}
+
+  /* Zonas más afectadas */
+  .zones{margin:2px 0 18px}
+  .zones .zl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted2);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+  .zchips{display:flex;gap:8px;flex-wrap:wrap}
+  .zone{border:1px solid var(--line);background:var(--navy2);color:var(--cream);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .zone:hover{border-color:var(--gold)}
+  .zone.on{background:var(--gold);color:#0a1628;border-color:var(--gold);font-weight:800}
+  .zone .st{font-size:11px;opacity:.7}
+
+  /* Grid de tarjetas */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px;margin:6px 0 40px}
+  .card{background:var(--navy2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s;text-align:left}
+  .card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .card .ph{aspect-ratio:1/1;background:#0c1a30;position:relative;overflow:hidden}
+  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .card .ph .noimg{position:absolute;inset:0;display:grid;place-items:center;color:#33455f}
+  .badge{position:absolute;top:9px;left:9px;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px}
+  .b-missing{background:rgba(232,163,58,.18);color:var(--amber);border:1px solid var(--amber)}
+  .b-safe{background:rgba(78,192,127,.18);color:var(--green);border:1px solid var(--green)}
+  .b-dec{background:rgba(132,147,168,.18);color:var(--gray);border:1px solid var(--gray)}
+  .card .body{padding:13px 14px 15px}
+  .card .nm{font-size:17px;font-weight:800;line-height:1.15}
+  .card .meta{font-size:13px;color:var(--muted);margin-top:5px}
+  .card .loc{font-size:13px;color:var(--cream);margin-top:7px;display:flex;gap:6px;align-items:flex-start}
+  .card .upd{font-size:12px;color:var(--gold);margin-top:9px;font-weight:700}
+
+  .empty{grid-column:1/-1;text-align:center;padding:54px 18px;color:var(--muted)}
+  .empty svg{opacity:.5;margin-bottom:12px}
+
+  /* Modales */
+  .ovl{position:fixed;inset:0;background:rgba(4,10,20,.72);backdrop-filter:blur(4px);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px}
+  .ovl.show{display:flex}
+  .modal{background:var(--navy);border:1px solid var(--line);border-radius:16px;max-width:620px;width:100%;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .modal .mh{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--navy);border-radius:16px 16px 0 0;z-index:2}
+  .modal .mh h3{font-size:18px;font-weight:800;flex:1}
+  .x{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--navy2);color:var(--cream);display:grid;place-items:center;font-size:18px;flex:none}
+  .mb{padding:20px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:700;color:var(--cream);margin-bottom:6px}
+  .field .hint{font-size:12px;color:var(--muted2);font-weight:400}
+  .field input,.field select,.field textarea{width:100%;background:var(--navy2);border:1px solid var(--line);border-radius:9px;color:var(--cream);font-size:16px;padding:11px 12px;outline:none;font-family:inherit}
+  .field input:focus,.field select,.field textarea:focus{border-color:var(--gold)}
+  .field textarea{resize:vertical;min-height:78px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .req{color:var(--red)}
+  .consent{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);background:var(--navy2);border:1px solid var(--line);border-radius:9px;padding:11px 12px}
+  .consent input{margin-top:2px;width:17px;height:17px;flex:none}
+  .photo-prev{margin-top:10px;display:none;align-items:center;gap:12px}
+  .photo-prev img{width:74px;height:74px;border-radius:9px;object-fit:cover;border:1px solid var(--line)}
+
+  .note{font-size:12.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:11px 13px;line-height:1.5}
+  .note.warn{border-left-color:var(--red)}
+
+  /* Detalle */
+  .d-photo{width:100%;max-height:340px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#0c1a30}
+  .d-row{display:flex;gap:8px;font-size:14.5px;margin:9px 0;align-items:flex-start}
+  .d-row .k{color:var(--muted);min-width:120px;font-weight:600}
+  .d-row .v{color:var(--cream);flex:1}
+  .timeline{margin-top:6px;border-left:2px solid var(--line);padding-left:16px}
+  .tl-item{margin-bottom:14px;position:relative}
+  .tl-item::before{content:'';position:absolute;left:-22px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+  .tl-item .tlk{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+  .tl-item .tln{font-size:14px;color:var(--cream);margin-top:3px}
+  .tl-item .tlt{font-size:12px;color:var(--muted2);margin-top:3px}
+  .seg{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+  .seg button{flex:1;min-width:120px;border:1px solid var(--line);background:var(--navy2);color:var(--muted);padding:10px;border-radius:9px;font-weight:700;font-size:13.5px}
+  .seg button.on{background:var(--cream);color:#0a1628;border-color:var(--cream)}
+
+  .token-box{background:#13261c;border:1px solid var(--green);border-radius:10px;padding:14px;margin-top:8px}
+  .token-box code{display:block;background:#0a1628;border:1px dashed var(--green);border-radius:7px;padding:10px;font-size:14px;color:#bdeccd;word-break:break-all;margin:8px 0;font-family:ui-monospace,Menlo,monospace}
+
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--cream);color:#0a1628;font-weight:700;font-size:14px;padding:12px 20px;border-radius:10px;z-index:80;opacity:0;transition:.25s;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.err{background:var(--red);color:#fff}
+
+  footer.ft{border-top:1px solid var(--line);margin-top:20px;padding:24px 0 70px;color:var(--muted);font-size:13px}
+  footer.ft .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  footer.ft a{color:var(--gold)}
+
+  .spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;margin:40px auto}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .skel{background:linear-gradient(90deg,#0f2036,#16294326,#0f2036);background-size:200% 100%;animation:sk 1.3s infinite}
+  @keyframes sk{to{background-position:-200% 0}}
+
+  @media(max-width:680px){
+    .wrap{padding:0 13px}
+    .emerg .wrap{justify-content:flex-start;text-align:left;font-size:12px;gap:4px 12px;padding:7px 13px}
+    header.top .wrap{padding:10px 13px;gap:9px}
+    .brand p{display:none}
+    .brand h1{font-size:15px}
+    .logo{width:34px;height:34px}
+    header.top .cta{gap:7px}
+    header.top .cta .label{display:none}
+    .btn{padding:10px 12px}
+    .hero{padding:20px 0 6px}
+    .hero p.lead{font-size:14.5px}
+    .subjsw{width:100%;margin-bottom:14px}
+    .subjsw button{flex:1;padding:9px 8px}
+    .stats{grid-template-columns:repeat(2,1fr);gap:9px;margin:16px 0 4px}
+    .stat{padding:13px}
+    .stat .n{font-size:25px}
+    .controls{gap:9px;margin:18px 0 12px}
+    .tabs{width:100%}
+    .tab{flex:1;text-align:center;padding:9px 6px;font-size:12.5px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:11px}
+    .card .nm{font-size:14.5px}
+    .card .body{padding:11px 12px 13px}
+    .card .meta{font-size:12px} .card .loc{font-size:12px}
+    .row2{grid-template-columns:1fr}
+    /* Modales a pantalla completa en móvil */
+    .ovl{padding:0;align-items:stretch}
+    .modal{border-radius:0;max-width:100%;min-height:100dvh;display:flex;flex-direction:column}
+    .modal .mh{border-radius:0}
+    .mb{flex:1}
+    .share a,.share button{flex:1 1 calc(50% - 4px);justify-content:center}
+    .d-row .k{min-width:104px}
+    .dir-item .di-tels{width:100%}
+    footer.ft .wrap{flex-direction:column;align-items:flex-start;gap:8px}
+  }
+  @media(max-width:380px){
+    .grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .brand h1{font-size:14px}
+  }
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* Conmutador Personas/Mascotas */
+  .subjsw{display:inline-flex;gap:4px;background:var(--navy2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
+  .subjsw button{border:0;background:none;color:var(--muted);font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px}
+  .subjsw button[aria-selected="true"]{background:var(--gold);color:#0a1628}
+
+  /* Compartir */
+  .share{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .share a,.share button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--navy2);color:var(--cream);padding:9px 13px;border-radius:9px;font-weight:700;font-size:13px}
+  .share a:hover,.share button:hover{border-color:var(--gold)}
+  .share .wa{border-color:#1fa64e55} .share .tg{border-color:#2aa3e055} .share .xx{border-color:#9aa6b855} .share .fb{border-color:#3b599855}
+
+  /* Botón de copiar genérico */
+  .cp{border:1px solid var(--line);background:var(--navy2);color:var(--muted);border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+  .cp:hover{border-color:var(--gold);color:var(--cream)}
+
+  /* Directorio de emergencia */
+  .dir-search{margin-bottom:14px}
+  .dir-cat{margin-bottom:18px}
+  .dir-cat h4{font-size:14px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .dir-item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #182842}
+  .dir-item:last-child{border-bottom:0}
+  .dir-item .di-main{flex:1;min-width:0}
+  .dir-item .di-name{font-size:14.5px;font-weight:700;color:var(--cream)}
+  .dir-item .di-zone{font-size:12.5px;color:var(--muted2)}
+  .dir-item .di-tels{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+  .tel{display:inline-flex;align-items:center;gap:6px;background:#11243d;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px;font-weight:700;color:#bcd2ee;font-family:ui-monospace,Menlo,monospace}
+  .tel:hover{border-color:var(--green);color:#cfe9d8}
+  .tel svg{opacity:.85}
+  .acopio{background:var(--navy2);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:11px}
+  .acopio .ac-st{font-size:15px;font-weight:800;color:var(--gold)}
+  .acopio .ac-loc{font-size:14px;color:var(--cream);margin-top:3px}
+  .acopio .ac-copy{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="emerg"><div class="wrap">
+  <span>🚨 <b>Terremoto M7.4</b> · 10 de agosto de 2026 · San José del Palmar (Chocó)</span>
+  <span>Línea única de emergencias: <b>123</b></span>
+  <span>Info sísmica oficial: <b><a href="https://www.sgc.gov.co" style="color:#ffe7b0" target="_blank" rel="noopener">SGC</a></b></span>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 32 32"><path d="M4 19 L11 19 L14 9 L19 26 L22 15 L26 15" fill="none" stroke="#e8b53a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <h1>Desaparecidos · Terremoto Colombia</h1>
+      <p>Registro humanitario abierto — Contexto Claro</p>
+    </div>
+  </div>
+  <div class="cta" style="display:flex;gap:9px">
+    <button class="btn ghost" id="btnDirTop"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15.5 10.5a8 8 0 0 1-5.66 5.66l-1.2-1.8a1 1 0 0 0-1.1-.42 9 9 0 0 1-2.3.36 1 1 0 0 0-1 1V18a1 1 0 0 0 1 1A15 15 0 0 0 19 6a1 1 0 0 0-1-1h-2.7a1 1 0 0 0-1 1 9 9 0 0 1-.36 2.3 1 1 0 0 0 .42 1.1z" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">Teléfonos útiles</span></button>
+    <button class="btn primary" id="btnReportTop"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg><span class="label" id="btnReportLabel">Reportar desaparecido</span></button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="subjsw" role="tablist" aria-label="Tipo de registro">
+      <button id="sjPerson" role="tab" aria-selected="true" data-subject="person">🧍 Personas</button>
+      <button id="sjPet" role="tab" aria-selected="false" data-subject="pet">🐾 Mascotas</button>
+    </div>
+    <h2 id="heroTitle">Busca y reporta a las <span class="r">personas desaparecidas</span></h2>
+    <p class="lead" id="heroLead">Una base de datos abierta para reunir a las familias tras el terremoto. Publica un reporte, aporta información si viste a alguien, y confirma cuando un ser querido haya sido encontrado. Cada minuto cuenta.</p>
+    <div class="stats" id="stats" aria-live="polite">
+      <div class="stat s-total"><div class="n" data-k="total">—</div><div class="l">Reportes totales</div></div>
+      <div class="stat s-missing"><div class="n" data-k="missing">—</div><div class="l">Aún desaparecidos</div></div>
+      <div class="stat s-safe"><div class="n" data-k="found_safe">—</div><div class="l">Encontrados a salvo</div></div>
+      <div class="stat s-dec"><div class="n" data-k="found_deceased">—</div><div class="l">Confirmados fallecidos</div></div>
+    </div>
+    <div style="margin-top:16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px">
+      <div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:5px">ℹ️ Información oficial</div>
+      <p style="font-size:14px;color:var(--cream);margin:0 0 11px">Balance provisional (10 de agosto de 2026, corte 12:30 p. m.): <b>al menos 111 personas fallecidas</b> y 87 heridas según autoridades — cifra <b>preliminar y en aumento</b>. Este es un registro ciudadano y <b>no</b> sustituye a las fuentes oficiales: verifica siempre el dato actualizado y sigue las indicaciones de las autoridades.</p>
+      <div class="share" style="margin-top:0">
+        <a href="https://www.sgc.gov.co" target="_blank" rel="noopener">🌐 SGC · sismología</a>
+        <a href="https://portal.gestiondelriesgo.gov.co" target="_blank" rel="noopener">🏛️ UNGRD</a>
+        <a href="https://www.cruzrojacolombiana.org" target="_blank" rel="noopener">➕ Cruz Roja Colombiana</a>
+        <button class="btn primary sm" id="btnReportBanner">Reportar desaparecido</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb0c4" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Buscar por nombre, lugar o descripción…" autocomplete="off" aria-label="Buscar" />
+    </label>
+    <div class="tabs" role="tablist" aria-label="Filtrar por estado">
+      <button class="tab" role="tab" data-status="all" aria-selected="true">Todos</button>
+      <button class="tab" role="tab" data-status="missing" aria-selected="false" id="tabMissing">Desaparecidos</button>
+      <button class="tab" role="tab" data-status="found_safe" aria-selected="false" id="tabSafe">A salvo</button>
+      <button class="tab" role="tab" data-status="found_deceased" aria-selected="false" id="tabDec">Fallecidos</button>
+    </div>
+  </div>
+
+  <div class="zones" id="zones">
+    <div class="zl">📍 Zonas más afectadas <span style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted)">— filtra por la zona del sismo</span></div>
+    <div class="zchips" id="zchips"></div>
+  </div>
+
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div>© 2026 <a href="https://www.contextoclaro.com">Contexto Claro</a> · Herramienta humanitaria sin fines de lucro.</div>
+  <div style="max-width:560px">Este es un registro ciudadano colaborativo y <b>no</b> sustituye a las fuentes oficiales. Verifica siempre con la línea única de emergencias (<b>123</b>). Los datos los aportan los usuarios; trata la información con responsabilidad y respeto.</div>
+</div></footer>
+
+<!-- Modal: Reportar -->
+<div class="ovl" id="ovlReport" role="dialog" aria-modal="true" aria-labelledby="repTitle">
+  <div class="modal">
+    <div class="mh"><h3 id="repTitle">Reportar persona desaparecida</h3><button class="x" data-close aria-label="Cerrar">✕</button></div>
+    <div class="mb">
+      <form id="formReport" novalidate>
+        <div class="field">
+          <label for="f_name">Nombre completo <span class="req">*</span></label>
+          <input id="f_name" name="full_name" maxlength="120" required placeholder="Ej: María Pérez González" />
+        </div>
+        <div class="field" id="fieldCedula">
+          <label for="f_cedula">Cédula de ciudadanía</label>
+          <input id="f_cedula" name="cedula" maxlength="30" placeholder="Ej: 1.234.567.890" />
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f_age">Edad</label><input id="f_age" name="age" inputmode="numeric" maxlength="3" placeholder="Ej: 34" /></div>
+          <div class="field"><label for="f_gender">Sexo</label>
+            <select id="f_gender" name="gender"><option value="">—</option><option>Femenino</option><option>Masculino</option><option>Otro</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f_loc">Último lugar donde fue visto(a)</label>
+          <input id="f_loc" name="last_seen_location" maxlength="200" placeholder="Ej: Barrio Centro, Armenia, Quindío" />
+        </div>
+        <div class="field">
+          <label for="f_when">¿Cuándo fue visto(a) por última vez?</label>
+          <input id="f_when" name="last_seen_at" maxlength="60" placeholder="Ej: 23/06 a las 2:45 pm" />
+        </div>
+        <div class="field">
+          <label for="f_desc">Señas particulares y vestimenta</label>
+          <textarea id="f_desc" name="description" maxlength="1500" placeholder="Ropa que llevaba, estatura, contextura, tatuajes, cicatrices, condición médica, etc."></textarea>
+        </div>
+        <div class="field">
+          <label for="f_photo">Foto (ayuda mucho a identificar) <span class="hint">— JPG/PNG, máx. 5 MB</span></label>
+          <input id="f_photo" name="photo" type="file" accept="image/*" />
+          <div class="photo-prev" id="photoPrev"><img id="photoPrevImg" alt="Vista previa" /><button type="button" class="btn sm ghost" id="photoClear">Quitar</button></div>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:6px 0 16px" />
+        <div class="row2">
+          <div class="field"><label for="f_rep">Tu nombre (quien reporta)</label><input id="f_rep" name="reporter_name" maxlength="120" placeholder="Ej: Juan Pérez" /></div>
+          <div class="field"><label for="f_rel">Parentesco</label><input id="f_rel" name="relationship" maxlength="60" placeholder="Ej: Hermano" /></div>
+        </div>
+        <div class="field">
+          <label for="f_contact">Teléfono / contacto <span class="hint">— para que te avisen si lo(a) encuentran</span></label>
+          <input id="f_contact" name="reporter_contact" maxlength="120" placeholder="Ej: +57 300 1234567" />
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="f_consent" required />
+          <span>Confirmo que la información es veraz y autorizo su publicación con fines humanitarios de búsqueda. Entiendo que el contacto será visible para coordinar la localización.</span>
+        </label>
+        <div style="margin-top:16px"><button class="btn primary block" type="submit" id="repSubmit">Publicar reporte</button></div>
+        <p class="hint" style="margin-top:10px;text-align:center">Al publicar recibirás una <b>clave de gestión</b> privada para marcar después si la persona fue encontrada.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Detalle -->
+<div class="ovl" id="ovlDetail" role="dialog" aria-modal="true" aria-labelledby="detTitle">
+  <div class="modal">
+    <div class="mh"><h3 id="detTitle">Detalle</h3><button class="x" data-close aria-label="Cerrar">✕</button></div>
+    <div class="mb" id="detBody"></div>
+  </div>
+</div>
+
+<!-- Modal: Éxito al reportar (muestra token) -->
+<div class="ovl" id="ovlToken" role="dialog" aria-modal="true" aria-labelledby="tokTitle">
+  <div class="modal">
+    <div class="mh"><h3 id="tokTitle">✅ Reporte publicado</h3><button class="x" data-close aria-label="Cerrar">✕</button></div>
+    <div class="mb">
+      <p>Gracias. El reporte ya es visible para todos. Guarda esta <b>clave de gestión privada</b>: la necesitarás para marcar más adelante si la persona fue encontrada.</p>
+      <div class="token-box">
+        <div style="font-size:13px;font-weight:700;color:#bdeccd">🔑 Tu clave de gestión</div>
+        <code id="tokCode"></code>
+        <button class="btn gold sm" id="tokCopy">Copiar clave</button>
+        <p style="font-size:12px;color:var(--muted);margin-top:9px">La guardamos también en este dispositivo, pero anótala en un lugar seguro. No la compartas públicamente.</p>
+      </div>
+      <div style="margin-top:16px"><button class="btn block" data-close>Entendido</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Directorio de emergencia -->
+<div class="ovl" id="ovlDir" role="dialog" aria-modal="true" aria-labelledby="dirTitle">
+  <div class="modal" style="max-width:720px">
+    <div class="mh"><h3 id="dirTitle">📞 Teléfonos y centros útiles</h3><button class="x" data-close aria-label="Cerrar">✕</button></div>
+    <div class="mb">
+      <div class="note" style="margin-bottom:14px">Toca un número para <b>llamar</b> o usa “Copiar”. Verifica siempre con la línea única nacional <b>123</b>. Fuente: líneas oficiales nacionales de emergencia de Colombia.</div>
+      <div class="search dir-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb0c4" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input id="dirQ" type="search" placeholder="Buscar hospital, bomberos, zona…" aria-label="Buscar en el directorio" /></div>
+      <div id="dirBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.99.1'
+
+const SB_URL = 'https://sbtqtzqpoejeojfnajpu.supabase.co'
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNidHF0enFwb2VqZW9qZm5hanB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzNjExNTUsImV4cCI6MjA4ODkzNzE1NX0.VBCGM9Ov3rLUyAFlDpzRRj4t9MWMTlXuilGuN6LLjDw'
+const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: false } })
+
+/* ── helpers ── */
+const $ = (s, r=document) => r.querySelector(s)
+const $$ = (s, r=document) => [...r.querySelectorAll(s)]
+function el(tag, props={}, ...kids){
+  const n = document.createElement(tag)
+  for (const [k,v] of Object.entries(props)){
+    if (k==='class') n.className=v
+    else if (k==='text') n.textContent=v
+    else if (k==='html') n.innerHTML=v
+    else if (k.startsWith('on') && typeof v==='function') n.addEventListener(k.slice(2),v)
+    else if (v!=null) n.setAttribute(k,v)
+  }
+  for (const kid of kids){ if(kid==null) continue; n.append(kid.nodeType?kid:document.createTextNode(kid)) }
+  return n
+}
+let toastT
+function toast(msg, err=false){
+  const t=$('#toast'); t.textContent=msg; t.className='toast show'+(err?' err':'')
+  clearTimeout(toastT); toastT=setTimeout(()=>t.className='toast',3200)
+}
+const STATUS = {
+  missing:        { label:'Desaparecido', cls:'b-missing', stat:'s-missing' },
+  found_safe:     { label:'Encontrado a salvo', cls:'b-safe', stat:'s-safe' },
+  found_deceased: { label:'Fallecido', cls:'b-dec', stat:'s-dec' },
+}
+function fmtDate(s){ try{ return new Date(s).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) }catch{ return '' } }
+
+/* ── modales ── */
+function openModal(id){ $('#'+id).classList.add('show'); document.body.style.overflow='hidden' }
+function closeModal(o){ o.classList.remove('show'); if(!$$('.ovl.show').length) document.body.style.overflow='' }
+$$('.ovl').forEach(o=>{
+  o.addEventListener('click',e=>{ if(e.target===o) closeModal(o) })
+  $$('[data-close]',o).forEach(b=>b.addEventListener('click',()=>closeModal(o)))
+})
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const o=$$('.ovl.show').pop(); if(o) closeModal(o) } })
+$('#btnReportTop').addEventListener('click',()=>openModal('ovlReport'))
+$('#btnReportBanner')?.addEventListener('click',()=>openModal('ovlReport'))
+
+/* ── estado de la app ── */
+let state = { status:'all', q:'', subject:'person' }
+let debounceT
+
+/* ── cargar stats ── */
+async function loadStats(){
+  const { data } = await sb.rpc('eq_stats', { p_subject: state.subject })
+  if(!data) return
+  for(const k of ['total','missing','found_safe','found_deceased']){
+    const n=$(`[data-k="${k}"]`); if(n) n.textContent = (data[k]??0).toLocaleString('es')
+  }
+}
+
+/* ── cargar listado ── */
+let lastReqId = 0
+async function loadList(){
+  const reqId = ++lastReqId
+  const grid = $('#grid')
+  if(!grid.dataset.loaded) grid.innerHTML = '<div class="spin"></div>'
+  const { data, error } = await sb.rpc('eq_list_reports', { p_search: state.q, p_status: state.status, p_limit: 100, p_offset: 0, p_subject: state.subject })
+  if(reqId !== lastReqId) return
+  if(error){ grid.innerHTML=''; grid.append(emptyState('No se pudo cargar. Reintenta.')); return }
+  grid.dataset.loaded='1'
+  grid.innerHTML=''
+  if(!data || !data.length){ grid.append(emptyState(state.q?'Sin resultados para tu búsqueda.':'Aún no hay reportes en esta categoría.')); return }
+  for(const r of data) grid.append(card(r))
+}
+function emptyState(msg){
+  return el('div',{class:'empty'},
+    el('div',{html:'<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#33455f" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'}),
+    el('div',{text:msg}))
+}
+const NOIMG_PERSON = '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'
+const NOIMG_PET = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="5.5" cy="11" r="1.8"/><circle cx="18.5" cy="11" r="1.8"/><circle cx="9" cy="6.5" r="1.8"/><circle cx="15" cy="6.5" r="1.8"/><path d="M12 12c-2.5 0-4.5 2-4.5 4 0 1.6 1.3 2.2 2.6 1.7a4.7 4.7 0 0 1 3.8 0c1.3.5 2.6-.1 2.6-1.7 0-2-2-4-4.5-4Z"/></svg>'
+function card(r){
+  const st = STATUS[r.status] || STATUS.missing
+  const noimg = r.subject==='pet' ? NOIMG_PET : NOIMG_PERSON
+  const ph = r.photo_url
+    ? el('div',{class:'ph'}, el('img',{src:r.photo_url,alt:'Foto de '+r.full_name,loading:'lazy'}), el('span',{class:'badge '+st.cls,text:st.label}))
+    : el('div',{class:'ph'},
+        el('div',{class:'noimg',html:noimg}),
+        el('span',{class:'badge '+st.cls,text:st.label}))
+  const metaText = r.subject==='pet'
+    ? [r.species||'Mascota', r.age?r.age+' años':null].filter(Boolean).join(' · ')
+    : ([r.age?r.age+' años':null, r.gender||null].filter(Boolean).join(' · ')||'Datos por confirmar')
+  const body = el('div',{class:'body'},
+    el('div',{class:'nm',text:r.full_name}),
+    el('div',{class:'meta',text:metaText}),
+    r.last_seen_location ? el('div',{class:'loc'},
+        el('span',{html:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8b53a" stroke-width="2"><path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>'}),
+        el('span',{text:r.last_seen_location})) : null,
+    r.updates_count>0 ? el('div',{class:'upd',text:`💬 ${r.updates_count} actualización${r.updates_count>1?'es':''}`}) : null,
+  )
+  return el('button',{class:'card',onclick:()=>openDetail(r.id)}, ph, body)
+}
+
+/* ── detalle ── */
+async function openDetail(id){
+  openModal('ovlDetail')
+  const body=$('#detBody'); body.innerHTML='<div class="spin"></div>'
+  const { data:r, error } = await sb.rpc('eq_get_report', { p_id: id })
+  if(error || !r){ body.innerHTML=''; body.append(emptyState('No se pudo cargar el reporte.')); return }
+  $('#detTitle').textContent = r.full_name
+  const st = STATUS[r.status] || STATUS.missing
+  body.innerHTML=''
+
+  if(r.photo_url) body.append(el('img',{class:'d-photo',src:r.photo_url,alt:'Foto de '+r.full_name}))
+  body.append(el('div',{style:'margin:14px 0 6px'}, el('span',{class:'badge '+st.cls,style:'position:static;display:inline-block',text:st.label})))
+  if(r.status_note) body.append(el('div',{class:'note',style:'margin:8px 0',text:r.status_note}))
+
+  const isPet = r.subject==='pet'
+  const rows = [
+    ['Cédula', isPet ? null : r.cedula],
+    [isPet?'Especie / edad':'Edad', isPet ? [r.species, r.age?r.age+' años':null].filter(Boolean).join(' · ') : [r.age?r.age+' años':null, r.gender].filter(Boolean).join(' · ')],
+    [isPet?'Visto por última vez':'Visto por última vez', r.last_seen_location],
+    ['Fecha/hora', r.last_seen_at],
+    [isPet?'Señas / color':'Señas', r.description],
+    [isPet?'Reporta (dueño)':'Reporta', [r.reporter_name, r.relationship].filter(Boolean).join(' · ')],
+  ]
+  const info = el('div',{style:'margin-top:6px'})
+  for(const [k,v] of rows){ if(v) info.append(el('div',{class:'d-row'}, el('div',{class:'k',text:k}), el('div',{class:'v',text:v}))) }
+  if(r.reporter_contact){
+    const tel = r.reporter_contact.replace(/[^0-9+]/g,'')
+    info.append(el('div',{class:'d-row'}, el('div',{class:'k',text:'Contacto'}),
+      el('div',{class:'v'},
+        el('a',{href:'tel:'+tel,style:'color:var(--green);font-weight:700'}, '📞 '+r.reporter_contact),
+        el('button',{class:'cp',style:'margin-left:8px',onclick:()=>{navigator.clipboard?.writeText(r.reporter_contact);toast('Contacto copiado')}}, 'Copiar'))))
+  }
+  body.append(info)
+
+  // Compartir en redes — base correcta según dominio (subdominio raíz o /terremoto/)
+  const base = location.pathname.startsWith('/terremoto') ? location.origin+'/terremoto/' : location.origin+'/'
+  const url = `${base}?r=${r.id}`
+  const verb = isPet ? 'AYÚDANOS A ENCONTRAR a esta mascota' : 'AYÚDANOS A ENCONTRAR a'
+  const shareTxt = `🔎 ${verb} ${r.full_name}${r.last_seen_location?', visto(a) por última vez en '+r.last_seen_location:''}. Tras el terremoto en Colombia. Más info y contacto:`
+  const enc = encodeURIComponent, t = enc(shareTxt), u = enc(url)
+  body.append(el('div',{style:'margin-top:14px'},
+    el('div',{style:'font-size:13px;font-weight:700;color:var(--muted);margin-bottom:7px',text:'Compartir para ayudar a difundir'}),
+    el('div',{class:'share'},
+      el('a',{class:'wa',href:`https://wa.me/?text=${t}%20${u}`,target:'_blank',rel:'noopener'}, '🟢 WhatsApp'),
+      el('a',{class:'tg',href:`https://t.me/share/url?url=${u}&text=${t}`,target:'_blank',rel:'noopener'}, '✈️ Telegram'),
+      el('a',{class:'xx',href:`https://twitter.com/intent/tweet?text=${t}&url=${u}`,target:'_blank',rel:'noopener'}, '𝕏 Twitter'),
+      el('a',{class:'fb',href:`https://www.facebook.com/sharer/sharer.php?u=${u}`,target:'_blank',rel:'noopener'}, '📘 Facebook'),
+      el('button',{onclick:async()=>{ try{ if(navigator.share){ await navigator.share({title:r.full_name,text:shareTxt,url}) } else { await navigator.clipboard.writeText(url); toast('Enlace copiado') } }catch{} }}, '🔗 Copiar enlace'))))
+
+  // historial
+  body.append(el('h4',{style:'margin:18px 0 10px;font-size:15px',text:'Historial de información'}))
+  if(r.updates && r.updates.length){
+    const tl = el('div',{class:'timeline'})
+    for(const u of r.updates){
+      const kc = u.kind==='found_safe'?'var(--green)':u.kind==='found_deceased'?'var(--gray)':u.kind==='sighting'?'var(--gold)':'var(--muted)'
+      const kl = {sighting:'Avistamiento',info:'Información',found_safe:'Reportado a salvo',found_deceased:'Reportado fallecido'}[u.kind]||'Información'
+      tl.append(el('div',{class:'tl-item'},
+        el('div',{class:'tlk',style:`color:${kc}`,text:kl}),
+        u.note?el('div',{class:'tln',text:u.note}):null,
+        el('div',{class:'tlt',text:[u.location, fmtDate(u.created_at)].filter(Boolean).join(' · ')})))
+    }
+    body.append(tl)
+  } else {
+    body.append(el('p',{style:'color:var(--muted);font-size:14px',text:'Aún no hay información aportada. Si sabes algo, agrégalo abajo.'}))
+  }
+
+  // acciones
+  body.append(el('hr',{style:'border:0;border-top:1px solid var(--line);margin:18px 0'}))
+  const actions = el('div',{class:'seg'},
+    el('button',{class:'on',text:'Tengo información',onclick:e=>switchPane(e,'info')}),
+    el('button',{text:'Soy familiar (actualizar estado)',onclick:e=>switchPane(e,'manage')}))
+  body.append(actions)
+  const paneInfo = infoPane(id)
+  const paneManage = managePane(id, r.status)
+  paneManage.style.display='none'
+  body.append(paneInfo, paneManage)
+  body._panes = { info:paneInfo, manage:paneManage }
+  function switchPane(e,which){ $$('button',actions).forEach(b=>b.classList.remove('on')); e.target.classList.add('on'); paneInfo.style.display=which==='info'?'block':'none'; paneManage.style.display=which==='manage'?'block':'none' }
+}
+
+function infoPane(id){
+  const note=el('textarea',{maxlength:1000,placeholder:'¿Qué viste o sabes? Ej: lo vi en el refugio de la escuela X, estaba bien.'})
+  const loc=el('input',{maxlength:200,placeholder:'Lugar (opcional)'})
+  const ct=el('input',{maxlength:120,placeholder:'Tu contacto (opcional)'})
+  const kind=el('select',{},
+    el('option',{value:'sighting',text:'Lo(a) vi / avistamiento'}),
+    el('option',{value:'info',text:'Tengo información'}),
+    el('option',{value:'found_safe',text:'Reporto que está a salvo'}),
+    el('option',{value:'found_deceased',text:'Reporto fallecimiento'}))
+  const btn=el('button',{class:'btn gold block',text:'Enviar información'})
+  btn.addEventListener('click',async()=>{
+    if(!note.value.trim() && kind.value==='info'){ toast('Escribe la información',true); return }
+    btn.disabled=true; btn.textContent='Enviando…'
+    const { error } = await sb.rpc('eq_add_update',{ p_report_id:id, p_kind:kind.value, p_note:note.value.trim(), p_location:loc.value.trim(), p_contact:ct.value.trim() })
+    btn.disabled=false; btn.textContent='Enviar información'
+    if(error){ toast('No se pudo enviar',true); return }
+    toast('¡Gracias! Información agregada'); openDetail(id); loadStats()
+  })
+  return el('div',{},
+    el('div',{class:'note',style:'margin-bottom:12px',text:'Tu aporte se suma al historial público para ayudar a la familia. Para cambiar el estado oficial hace falta la clave del familiar.'}),
+    el('div',{class:'field'}, el('label',{text:'Tipo'}), kind),
+    el('div',{class:'field'}, el('label',{text:'Detalle'}), note),
+    el('div',{class:'row2'}, el('div',{class:'field'},el('label',{text:'Lugar'}),loc), el('div',{class:'field'},el('label',{text:'Contacto'}),ct)),
+    btn)
+}
+function managePane(id, current){
+  const sel=el('select',{},
+    el('option',{value:'found_safe',text:'✅ Fue encontrado(a) — a salvo'}),
+    el('option',{value:'found_deceased',text:'🕊️ Confirmado fallecido(a)'}),
+    el('option',{value:'missing',text:'↩️ Sigue desaparecido(a)'}))
+  sel.value = current==='missing'?'found_safe':current
+  const tok=el('input',{placeholder:'Pega aquí tu clave de gestión'})
+  const saved = localStorage.getItem('eq_token_'+id); if(saved) tok.value=saved
+  const note=el('textarea',{maxlength:500,placeholder:'Nota (opcional). Ej: apareció en el refugio.'})
+  const btn=el('button',{class:'btn primary block',text:'Actualizar estado oficial'})
+  btn.addEventListener('click',async()=>{
+    if(!tok.value.trim()){ toast('Ingresa la clave de gestión',true); return }
+    btn.disabled=true; btn.textContent='Actualizando…'
+    const { error } = await sb.rpc('eq_set_status',{ p_id:id, p_token:tok.value.trim(), p_status:sel.value, p_note:note.value.trim() })
+    btn.disabled=false; btn.textContent='Actualizar estado oficial'
+    if(error){ toast('Clave inválida o error', true); return }
+    localStorage.setItem('eq_token_'+id, tok.value.trim())
+    toast('Estado actualizado'); closeModal($('#ovlDetail')); refresh()
+  })
+  return el('div',{},
+    el('div',{class:'note',style:'margin-bottom:12px',text:'Solo el familiar que creó el reporte (con su clave privada) puede cambiar el estado oficial.'}),
+    el('div',{class:'field'}, el('label',{text:'Nuevo estado'}), sel),
+    el('div',{class:'field'}, el('label',{text:'Clave de gestión'}), tok),
+    el('div',{class:'field'}, el('label',{text:'Nota'}), note),
+    btn)
+}
+
+/* ── reportar ── */
+let photoFile=null
+$('#f_photo').addEventListener('change',e=>{
+  const f=e.target.files[0]; photoFile=null
+  if(!f) { $('#photoPrev').style.display='none'; return }
+  if(!f.type.startsWith('image/')){ toast('Selecciona una imagen',true); e.target.value=''; return }
+  if(f.size>5*1024*1024){ toast('La imagen supera 5 MB',true); e.target.value=''; return }
+  photoFile=f
+  $('#photoPrevImg').src=URL.createObjectURL(f); $('#photoPrev').style.display='flex'
+})
+$('#photoClear').addEventListener('click',()=>{ photoFile=null; $('#f_photo').value=''; $('#photoPrev').style.display='none' })
+
+$('#formReport').addEventListener('submit',async e=>{
+  e.preventDefault()
+  const f=e.target
+  if(!f.full_name.value.trim()){ toast('El nombre es obligatorio',true); f.full_name.focus(); return }
+  if(!$('#f_consent').checked){ toast('Debes aceptar la autorización',true); return }
+  const btn=$('#repSubmit'); btn.disabled=true; btn.textContent='Publicando…'
+  try{
+    let photo_url=''
+    if(photoFile){
+      const ext=(photoFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,4)||'jpg'
+      const path=`${crypto.randomUUID()}.${ext}`
+      const { error:upErr } = await sb.storage.from('eq-photos').upload(path, photoFile, { contentType:photoFile.type, upsert:false })
+      if(upErr){ toast('No se pudo subir la foto, se publica sin ella'); }
+      else photo_url = sb.storage.from('eq-photos').getPublicUrl(path).data.publicUrl
+    }
+    const isPet = state.subject==='pet'
+    const payload = {
+      subject: state.subject,
+      species: isPet ? f.gender.value : '',
+      cedula:f.cedula.value,
+      full_name:f.full_name.value, age:f.age.value, gender: isPet ? '' : f.gender.value,
+      last_seen_location:f.last_seen_location.value, last_seen_at:f.last_seen_at.value,
+      description:f.description.value, photo_url,
+      reporter_name:f.reporter_name.value, reporter_contact:f.reporter_contact.value, relationship:f.relationship.value,
+    }
+    const { data, error } = await sb.rpc('eq_create_report',{ p: payload })
+    if(error) throw error
+    localStorage.setItem('eq_token_'+data.id, data.manage_token)
+    f.reset(); $('#photoPrev').style.display='none'; photoFile=null
+    closeModal($('#ovlReport'))
+    $('#tokCode').textContent=data.manage_token
+    $('#tokCopy').onclick=()=>{ navigator.clipboard?.writeText(data.manage_token); toast('Clave copiada') }
+    openModal('ovlToken')
+    refresh()
+  }catch(err){
+    toast(err.message||'No se pudo publicar',true)
+  }finally{
+    btn.disabled=false; btn.textContent='Publicar reporte'
+  }
+})
+
+/* ── filtros ── */
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{
+  $$('.tab').forEach(x=>x.setAttribute('aria-selected','false'))
+  t.setAttribute('aria-selected','true'); state.status=t.dataset.status; loadList()
+}))
+$('#q').addEventListener('input',e=>{ clearTimeout(debounceT); debounceT=setTimeout(()=>{ state.q=e.target.value.trim(); renderZones(); loadList() },280) })
+
+/* ── conmutador Personas / Mascotas ── */
+const PERSON_GENDER = ['', 'Femenino', 'Masculino', 'Otro']
+const PET_SPECIES = ['', 'Perro', 'Gato', 'Ave', 'Otro']
+function setOptions(sel, opts, ph){ sel.innerHTML=''; sel.append(el('option',{value:'',text:ph})); for(const o of opts){ if(o) sel.append(el('option',{value:o,text:o})) } }
+function applySubjectUI(){
+  const pet = state.subject==='pet'
+  $('#heroTitle').innerHTML = pet ? 'Busca y reporta a las <span class="r">mascotas perdidas</span>' : 'Busca y reporta a las <span class="r">personas desaparecidas</span>'
+  $('#heroLead').textContent = pet
+    ? 'Un registro abierto para reunir a las familias con sus mascotas tras el terremoto. Publica un reporte con foto, aporta información si viste a un animal, y confirma cuando sea reencontrado.'
+    : 'Una base de datos abierta para reunir a las familias tras el terremoto. Publica un reporte, aporta información si viste a alguien, y confirma cuando un ser querido haya sido encontrado. Cada minuto cuenta.'
+  const labels = $$('#stats .stat .l'), L = pet
+    ? ['Mascotas reportadas','Aún perdidas','Reencontradas','Fallecidas']
+    : ['Reportes totales','Aún desaparecidos','Encontrados a salvo','Confirmados fallecidos']
+  labels.forEach((n,i)=>n.textContent=L[i])
+  $('#tabMissing').textContent = pet?'Perdidas':'Desaparecidos'
+  $('#tabSafe').textContent = pet?'Reencontradas':'A salvo'
+  $('#tabDec').textContent = pet?'Fallecidas':'Fallecidos'
+  $('#btnReportLabel').textContent = pet?'Reportar mascota':'Reportar desaparecido'
+  $('#repTitle').textContent = pet?'Reportar mascota perdida':'Reportar persona desaparecida'
+  $('label[for="f_name"]').childNodes[0].nodeValue = pet?'Nombre de la mascota ':'Nombre completo '
+  $('#fieldCedula').style.display = pet ? 'none' : 'block'  // la cédula es solo para personas
+  if(pet) $('#f_cedula').value = ''
+  $('label[for="f_gender"]').textContent = pet?'Especie':'Sexo'
+  setOptions($('#f_gender'), pet?PET_SPECIES:PERSON_GENDER, '—')
+  $('label[for="f_rep"]').textContent = pet?'Tu nombre (dueño/a)':'Tu nombre (quien reporta)'
+}
+$$('.subjsw button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.subjsw button').forEach(x=>x.setAttribute('aria-selected','false'))
+  b.setAttribute('aria-selected','true'); state.subject=b.dataset.subject; applySubjectUI(); refresh()
+}))
+
+/* ── filtro por zonas más afectadas ── */
+const CITIES = ['Pereira','Manizales','Cali','San José del Palmar']
+function renderZones(){
+  const c = $('#zchips'); c.innerHTML=''
+  c.append(el('button',{class:'zone'+(state.q===''?' on':''),'data-city':'',onclick:()=>setZone('')}, 'Todas'))
+  for(const city of CITIES){ c.append(el('button',{class:'zone'+(state.q.toLowerCase()===city.toLowerCase()?' on':''),'data-city':city,onclick:()=>setZone(city)}, city)) }
+}
+function setZone(city){ state.q=city; $('#q').value=city; renderZones(); loadList() }
+renderZones()
+
+/* ── directorio de emergencia (texto, llamar y copiar) ── */
+const DIR = {
+  emergencia: { icon:'🚨', title:'Líneas nacionales de emergencia', items:[
+    ['Línea única de emergencias', null, ['123']],
+    ['Cruz Roja Colombiana', null, ['132']],
+    ['Defensa Civil Colombiana', null, ['144']],
+    ['Bomberos', null, ['119']],
+    ['Gaula — antisecuestro y extorsión', null, ['165']] ]},
+  entidades: { icon:'🏛️', title:'Gestión del riesgo (nacional)', items:[
+    ['UNGRD — Unidad Nacional de Gestión del Riesgo de Desastres','ungrd.gov.co',['123']],
+    ['Servicio Geológico Colombiano (SGC)','información sísmica · sgc.gov.co',['123']] ]},
+  local: { icon:'🏥', title:'Hospitales y organismos locales', items:[
+    ['Pendiente de cargar','Agrega aquí los números reales de hospitales, clínicas y bomberos por ciudad/departamento',['123']] ]},
+}
+// Carga aquí los centros de acopio oficiales de Colombia: ['Departamento','Dirección']
+const ACOPIO = []
+function telLink(num){
+  const clean = num.replace(/[^0-9+*]/g,'')
+  return el('a',{class:'tel',href:'tel:'+clean,title:'Llamar '+num},
+    el('span',{html:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h3l1.6 5-2 1.4a12 12 0 0 0 5 5l1.4-2 5 1.6V21a2 2 0 0 1-2.2 2A18 18 0 0 1 3 6.2 2 2 0 0 1 5 4Z" stroke-linejoin="round"/></svg>'}),
+    num)
+}
+function renderDir(filter=''){
+  const f=filter.toLowerCase().trim(), root=$('#dirBody'); root.innerHTML=''
+  for(const key of Object.keys(DIR)){
+    const cat=DIR[key]
+    const items=cat.items.filter(it=> !f || (it[0]+' '+(it[1]||'')+' '+it[2].join(' ')+' '+cat.title).toLowerCase().includes(f))
+    if(!items.length) continue
+    const box=el('div',{class:'dir-cat'}, el('h4',{}, cat.icon+' '+cat.title))
+    for(const [name,zone,tels] of items){
+      const tl=el('div',{class:'di-tels'})
+      for(const n of tels) tl.append(telLink(n))
+      tl.append(el('button',{class:'cp',onclick:()=>{navigator.clipboard?.writeText(`${name}${zone?' ('+zone+')':''}: ${tels.join(' / ')}`);toast('Copiado')}}, '⧉ Copiar'))
+      box.append(el('div',{class:'dir-item'}, el('div',{class:'di-main'},
+        el('div',{class:'di-name',text:name}), zone?el('div',{class:'di-zone',text:zone}):null, tl)))
+    }
+    root.append(box)
+  }
+  if(!f && ACOPIO.length){
+    const box=el('div',{class:'dir-cat'}, el('h4',{},'📦 Centros de acopio'))
+    for(const [st,loc] of ACOPIO){
+      box.append(el('div',{class:'acopio'},
+        el('div',{class:'ac-st',text:st}),
+        el('div',{class:'ac-loc',text:loc}),
+        el('button',{class:'cp ac-copy',onclick:()=>{navigator.clipboard?.writeText(`Centro de acopio ${st}: ${loc}`);toast('Dirección copiada')}}, '⧉ Copiar dirección')))
+    }
+    box.append(el('div',{class:'note',style:'margin-top:4px',text:'Reciben: agua potable, alimentos no perecederos, insumos médicos, ropa y abrigos.'}))
+    root.append(box)
+  }
+  if(!root.children.length) root.append(emptyState('Sin resultados en el directorio.'))
+}
+$('#btnDirTop').addEventListener('click',()=>{ renderDir($('#dirQ').value); openModal('ovlDir') })
+$('#dirQ').addEventListener('input',e=>renderDir(e.target.value))
+
+/* ── enlace profundo: abrir un reporte compartido (?r=ID) ── */
+function checkDeepLink(){
+  const rid=new URLSearchParams(location.search).get('r')
+  if(rid){ openDetail(rid); history.replaceState(null,'',location.pathname) }
+}
+
+/* ── refresco + auto-poll (alta disponibilidad) ── */
+function refresh(){ loadStats(); loadList() }
+applySubjectUI()
+refresh()
+checkDeepLink()
+setInterval(()=>{ if(!$$('.ovl.show').length && !document.hidden) refresh() }, 25000)
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refresh() })
+</script>
+</body>
+</html>

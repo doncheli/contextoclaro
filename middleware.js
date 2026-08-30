@@ -1,4 +1,4 @@
-import { next } from '@vercel/edge'
+import { next, rewrite } from '@vercel/edge'
 
 const SUPABASE_URL = 'https://sbtqtzqpoejeojfnajpu.supabase.co'
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNidHF0enFwb2VqZW9qZm5hanB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzNjExNTUsImV4cCI6MjA4ODkzNzE1NX0.VBCGM9Ov3rLUyAFlDpzRRj4t9MWMTlXuilGuN6LLjDw'
@@ -30,9 +30,18 @@ function slugify(text) {
 }
 
 export default async function middleware(req) {
+  const url = new URL(req.url)
+
+  // Subdominio terremotovzla: reescribir SIEMPRE a la página estática de
+  // desaparecidos. Se hace aquí (no en vercel.json) porque los rewrites de
+  // vercel.json no se aplican cuando "/" ya resuelve al index.html del SPA.
+  const host = (req.headers.get('host') || '').toLowerCase()
+  if (host.startsWith('terremotovzla.')) {
+    return rewrite(new URL('/terremoto/index.html', req.url))
+  }
+
   const ua = (req.headers.get('user-agent') || '').toLowerCase()
   const isBot = BOT_AGENTS.some(bot => ua.includes(bot))
-  const url = new URL(req.url)
   const path = url.pathname
 
   if (isBot) {
@@ -146,7 +155,7 @@ async function renderHome(url) {
   <script type="application/ld+json">${JSON.stringify(orgLd)}</script>
   <script type="application/ld+json">${JSON.stringify(itemListLd)}</script>
 
-  <meta http-equiv="refresh" content="0;url=${url.origin}/" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8704878719669732" crossorigin="anonymous"></script>
 </head>
 <body>
   <header>
@@ -320,7 +329,7 @@ ${sources.map(s => `      <li><strong>${escapeHtml(s.name || '')}</strong>${s.bi
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
 
-  <meta http-equiv="refresh" content="0;url=${canonicalUrl}" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8704878719669732" crossorigin="anonymous"></script>
 </head>
 <body>
   <nav aria-label="Ruta de navegación">

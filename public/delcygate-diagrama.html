@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Delcygate — Red de implicados | Contexto Claro</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    padding: 32px;
+  }
+  header {
+    max-width: 1600px;
+    margin: 0 auto 24px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 16px;
+  }
+  h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.5px; }
+  .sub { color: #888; font-size: 14px; margin: 0; }
+  .legend {
+    max-width: 1600px;
+    margin: 0 auto 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .legend span {
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid #444;
+  }
+  .ve { background: #4a1a1a; border-color: #c44; }
+  .es { background: #1a2a4a; border-color: #46a; }
+  .ch { background: #2a4a1a; border-color: #6a4; }
+  .ju { background: #4a3a1a; border-color: #aa6; }
+  .lo { background: #3a1a4a; border-color: #a6c; }
+  .ev { background: #1a4a4a; border-color: #4aa; }
+  .mermaid {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+    overflow-x: auto;
+  }
+  footer {
+    max-width: 1600px;
+    margin: 24px auto 0;
+    color: #666;
+    font-size: 12px;
+    border-top: 1px solid #222;
+    padding-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Delcygate — Red de implicados, dinero y rutas</h1>
+  <p class="sub">Reconstrucción visual de la trama documentada el 20-ene-2020 (Madrid-Barajas) y sus ramificaciones hasta enero de 2026. Fuentes: sumarios Audiencia Nacional, UCO Guardia Civil, Tribunal Supremo, declaración Aldama 29-ene-2026.</p>
+</header>
+
+<div class="legend">
+  <span class="ve">🇻🇪 Venezuela</span>
+  <span class="es">🇪🇸 España</span>
+  <span class="ch">🇨🇭 Suiza</span>
+  <span class="ju">⚖️ Justicia</span>
+  <span class="lo">✈️ Logística</span>
+  <span class="ev">💰 Operación / evidencia</span>
+</div>
+
+<div class="mermaid">
+flowchart TB
+
+  %% =====================
+  %% VENEZUELA
+  %% =====================
+  subgraph VE["🇻🇪 VENEZUELA"]
+    direction TB
+    MADURO["Nicolás Maduro<br/><i>Régimen 2020</i>"]
+    DELCY["⭐ Delcy Rodríguez<br/><i>VP Venezuela</i><br/>Sancionada UE 2017"]
+    QUEVEDO["Manuel Quevedo<br/><i>Min. Petróleo · PDVSA</i>"]
+    FONDEN["Fonden<br/><i>Fondo Desarrollo Nacional</i>"]
+    GOMEZ["Emilis Gómez González<br/><i>Firmante Fonden</i>"]
+    BANCASA_SA["Bancasa SA<br/><i>Venezuela</i>"]
+    PITA["Manuel J. Gonçalves Pita<br/><i>Pres. Bancasa SA</i>"]
+    PLASENCIA["Félix Plasencia<br/><i>Ministro a bordo</i>"]
+    FVF["Jorge A. Giménez<br/><i>Pres. Federación Venezolana de Fútbol</i>"]
+    YUSSEF["Yussef Abou Nassif<br/><i>Pareja de Delcy</i>"]
+  end
+
+  %% =====================
+  %% SUIZA
+  %% =====================
+  subgraph CH["🇨🇭 SUIZA"]
+    direction TB
+    BANCASA_AG["Bancasa AG<br/><i>Zúrich</i>"]
+    PITA_BRACHO["David M. Pita Bracho<br/><i>Director Bancasa AG</i>"]
+    GINEBRA["Sociedad hidrocarburos<br/><i>Ginebra (Aldama + Delcy)</i>"]
+  end
+
+  %% =====================
+  %% ESPAÑA
+  %% =====================
+  subgraph ES["🇪🇸 ESPAÑA"]
+    direction TB
+    ABALOS["⭐ José Luis Ábalos<br/><i>Min. Transportes 2018-2021</i><br/>Expulsado PSOE oct-2024"]
+    KOLDO["Koldo García<br/><i>Asesor de Ábalos</i><br/>Imputado Caso Koldo"]
+    ALDAMA["⭐ Víctor de Aldama<br/><i>Comisionista · Colaborador</i>"]
+    AIR_EUROPA["Air Europa<br/><i>Deuda VE: 200M USD</i>"]
+    SKY_VALET["Sky Valet<br/><i>Handling Barajas</i>"]
+    INTERIOR["Nº 2 Ministerio Interior<br/><i>Avisado por Koldo</i>"]
+    EMBAJADA["Embajada Venezuela<br/><i>Madrid</i>"]
+    AENA["Aena<br/><i>Custodia cintas</i>"]
+    PSOE["💣 Presunta financiación<br/>irregular PSOE<br/><i>via PDVSA</i>"]
+  end
+
+  %% =====================
+  %% LOGÍSTICA / DINERO
+  %% =====================
+  subgraph LOG["✈️ LOGÍSTICA Y EVIDENCIA"]
+    direction TB
+    TCAKE["Avión TC-AKE<br/><i>Matrícula turca</i><br/>20-ene-2020 · 04:51"]
+    RUTA["Ruta del oro<br/>Moscú → Zambia → Caracas<br/><i>16 tripulantes rusos</i>"]
+    ORO["💰 104 lingotes · 1.285 kg<br/>68.498.254 USD (-10%)<br/><i>27-dic-2019 a 06-ene-2020</i>"]
+    MALETAS["💼 12-40 maletas<br/><i>Sin control aduanero</i>"]
+    SOBRE["📩 Sobre PDVSA confidencial<br/><i>04-feb-2020 · firmado Quevedo</i>"]
+    DINERO["💵 Maletas con dinero<br/><i>'Se quedaron en España'</i><br/>Aldama oct-2024"]
+  end
+
+  %% =====================
+  %% JUSTICIA
+  %% =====================
+  subgraph JU["⚖️ JUSTICIA"]
+    direction TB
+    UCO["UCO<br/><i>Guardia Civil</i>"]
+    AN["Audiencia Nacional<br/><i>Caso Koldo</i>"]
+    PEDRAZ["Juez Santiago Pedraz<br/><i>Fraude hidrocarburos</i>"]
+    TS["Tribunal Supremo<br/><i>nov-2020 / may-2024</i>"]
+    FISCALIA["Fiscalía Anticorrupción"]
+  end
+
+  %% =====================
+  %% RELACIONES
+  %% =====================
+  MADURO -->|"vicepresidenta"| DELCY
+  DELCY --> QUEVEDO
+  QUEVEDO --> FONDEN
+  FONDEN --> GOMEZ
+  GOMEZ -.->|"contrato venta<br/>27-dic-2019"| ORO
+  ORO --> BANCASA_SA
+  BANCASA_SA --> PITA
+  BANCASA_SA --> BANCASA_AG
+  BANCASA_AG --> PITA_BRACHO
+  PITA_BRACHO -.->|"supervisa<br/>logística"| RUTA
+  RUTA --> ORO
+
+  DELCY -.->|"a bordo"| TCAKE
+  TCAKE --- FVF
+  TCAKE --- PLASENCIA
+  TCAKE --- YUSSEF
+  TCAKE ==>|"aterriza"| ABALOS
+
+  ABALOS --> KOLDO
+  ABALOS -.->|"recibe en pista"| DELCY
+  KOLDO --> ALDAMA
+  KOLDO -->|"avisa"| INTERIOR
+
+  ALDAMA -->|"5M USD éxito<br/>+10K€/mes"| AIR_EUROPA
+  AIR_EUROPA -.->|"reclama"| DELCY
+
+  TCAKE --> SKY_VALET
+  SKY_VALET -->|"traslada<br/>sin escáner"| MALETAS
+  MALETAS --> EMBAJADA
+
+  QUEVEDO -.->|"envía"| SOBRE
+  SOBRE --> DELCY
+  DELCY ==>|"entrega<br/>según testimonio"| ALDAMA
+  ALDAMA -.->|"vincula"| PSOE
+
+  ALDAMA --- GINEBRA
+  DELCY --- GINEBRA
+
+  EMBAJADA --> DINERO
+  ALDAMA -.->|"confidencia<br/>oct-2024"| DINERO
+
+  AENA -.->|"graba"| TCAKE
+  UCO -->|"intervención teléfono"| ALDAMA
+  PEDRAZ -->|"declaración<br/>29-ene-2026"| ALDAMA
+  ALDAMA -->|"deriva contenido"| FISCALIA
+  AN --> KOLDO
+  AN --> ABALOS
+  TS -.->|"sí pisó España<br/>nov-2020"| DELCY
+  TS -.->|"no reabrir maletas<br/>may-2024"| MALETAS
+
+  %% =====================
+  %% STYLING
+  %% =====================
+  classDef ve fill:#fee,stroke:#c44,stroke-width:2px,color:#000
+  classDef es fill:#eef,stroke:#46a,stroke-width:2px,color:#000
+  classDef ch fill:#efe,stroke:#6a4,stroke-width:2px,color:#000
+  classDef ju fill:#ffd,stroke:#aa6,stroke-width:2px,color:#000
+  classDef lo fill:#fef,stroke:#a6c,stroke-width:2px,color:#000
+  classDef star fill:#ffb,stroke:#d80,stroke-width:3px,color:#000,font-weight:bold
+
+  class MADURO,DELCY,QUEVEDO,FONDEN,GOMEZ,BANCASA_SA,PITA,PLASENCIA,FVF,YUSSEF ve
+  class ABALOS,KOLDO,ALDAMA,AIR_EUROPA,SKY_VALET,INTERIOR,EMBAJADA,AENA,PSOE es
+  class BANCASA_AG,PITA_BRACHO,GINEBRA ch
+  class UCO,AN,PEDRAZ,TS,FISCALIA ju
+  class TCAKE,RUTA,ORO,MALETAS,SOBRE,DINERO lo
+  class DELCY,ABALOS,ALDAMA star
+</div>
+
+<footer>
+  Diagrama elaborado por Contexto Claro · Investigación documental basada en sumarios de la Audiencia Nacional, informes de la UCO de la Guardia Civil, Reglamento (UE) 2017/2063, declaración judicial de Víctor de Aldama del 29-ene-2026 ante el juez Santiago Pedraz, testimonio del vigilante de Sky Valet (feb-2020) y reportes verificados de El Debate, TheObjective, El Español, Cuatro, La Razón, El Independiente. Rige presunción de inocencia.
+  <br/><br/>
+  Para exportar como imagen: <kbd>Cmd+Shift+4</kbd> (selección) o usar &quot;Inspeccionar &gt; Capturar nodo&quot; sobre el SVG generado.
+</footer>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif',
+      fontSize: '14px',
+      primaryColor: '#fff',
+      primaryTextColor: '#000',
+      lineColor: '#666',
+      clusterBkg: '#fafafa',
+      clusterBorder: '#999',
+    },
+    flowchart: {
+      curve: 'basis',
+      padding: 24,
+      nodeSpacing: 50,
+      rankSpacing: 80,
+    }
+  });
+</script>
+
+</body>
+</html>

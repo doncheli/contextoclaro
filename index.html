@@ -21,7 +21,6 @@
     <link rel="preconnect" href="https://wsrv.nl" crossorigin />
     <link rel="dns-prefetch" href="https://pbs.twimg.com" />
     <link rel="dns-prefetch" href="https://video.twimg.com" />
-    <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
     <link rel="dns-prefetch" href="https://www.google.com" />
 
     <!-- Open Graph -->
@@ -100,10 +99,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <title>Contexto Claro — Filtramos el ruido. Entregamos la verdad.</title>
-    <!-- AdSense: cargador estático en el <head> (requisito de verificación de AdSense).
-         async → no bloquea el parser ni el FCP; presente en el HTML inicial para que
-         el crawler de AdSense/AdSbot siempre lo encuentre. -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8704878719669732" crossorigin="anonymous"></script>
+    <!-- AdSense eliminado: la monetización no fue aprobada. Se quitó el <script> de pagead2
+         para no cargar nada de Google Ads (ahorra egress y peticiones). -->
     <!-- GA cargado DESPUÉS de la primera interacción o a los 4s para no bloquear FCP/TBT -->
     <script>
       window.dataLayer = window.dataLayer || [];

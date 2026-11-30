@@ -355,22 +355,10 @@ export default function Comments({ newsId }) {
 
   useEffect(() => { load() }, [load])
 
-  // Realtime subscription para nuevos comentarios
-  useEffect(() => {
-    if (!newsId) return
-    const channel = supabase
-      .channel(`comments:${newsId}`)
-      .on('postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'comments', filter: `news_id=eq.${newsId}` },
-        (payload) => {
-          if (payload.new?.approved) {
-            setComments(prev => prev.some(c => c.id === payload.new.id) ? prev : [payload.new, ...prev])
-          }
-        }
-      )
-      .subscribe()
-    return () => { supabase.removeChannel(channel) }
-  }, [newsId])
+  // NOTA: se eliminó la suscripción Realtime de comentarios. La tabla `comments` no está
+  // en la publicación `supabase_realtime`, por lo que la suscripción abría un WebSocket por
+  // cada apertura de artículo sin recibir jamás un evento (miles de conexiones/día de puro
+  // desperdicio y coste). Los comentarios se cargan con load() y se refrescan al publicar uno.
 
   // Estructura threaded: top-level + replies por parent_id
   const tree = useMemo(() => {

@@ -162,6 +162,12 @@ export async function fetchHomeFeed(countryCode = 'ALL') {
   }
 }
 
+// Columnas que la UI realmente renderiza en listados y tarjetas. Excluye a propósito los
+// campos internos de auditoría (gemini_reasoning, veracity_detail, gemini_prompt, etc.) que
+// no se muestran y que, con .select('*'), viajaban gratis al navegador en CADA request de
+// feed (el mayor desperdicio de egress). El detalle de artículo sí trae el texto completo.
+const LIST_COLUMNS = 'id, title, description, category, country, country_code, image, source_label, source_count, bias_left, bias_center, bias_right, bias_label, gemini_verdict, gemini_confidence, score_factual, score_source_div, score_transparency, score_independence, veracity, sponsored_flag, published_at'
+
 /**
  * Obtiene las noticias hero (las 4 más recientes con imagen, 2 VE + 2 CO).
  * Sin join a news_sources — el modal carga las sources por separado.
@@ -169,7 +175,7 @@ export async function fetchHomeFeed(countryCode = 'ALL') {
 export async function fetchHeroNews(countryCode) {
   const buildQuery = (lim) => supabase
     .from('news')
-    .select('*')
+    .select(LIST_COLUMNS)
     .not('image', 'is', null)
     .not('image', 'like', '%googleusercontent%')
     .order('published_at', { ascending: false })
@@ -185,7 +191,7 @@ export async function fetchHeroNews(countryCode) {
 export async function fetchDailyNews(countryCode) {
   const buildQuery = (lim) => supabase
     .from('news')
-    .select('*')
+    .select(LIST_COLUMNS)
     .in('news_type', ['daily', 'feed'])
     .order('published_at', { ascending: false })
     .limit(lim)
@@ -200,7 +206,7 @@ export async function fetchDailyNews(countryCode) {
 export async function fetchBlindspotNews(countryCode) {
   const buildQuery = (lim) => supabase
     .from('news')
-    .select('*')
+    .select(LIST_COLUMNS)
     .eq('news_type', 'blindspot')
     .order('published_at', { ascending: false })
     .limit(lim)
@@ -215,7 +221,7 @@ export async function fetchBlindspotNews(countryCode) {
 export async function fetchFeedNews(countryCode) {
   const buildQuery = (lim) => supabase
     .from('news')
-    .select('*')
+    .select(LIST_COLUMNS)
     .eq('news_type', 'feed')
     .order('published_at', { ascending: false })
     .limit(lim)
@@ -230,7 +236,7 @@ export async function fetchFeedNews(countryCode) {
 export async function fetchSponsoredNews(countryCode) {
   const buildQuery = (lim) => supabase
     .from('news')
-    .select('*')
+    .select(LIST_COLUMNS)
     .not('sponsored_flag', 'is', null)
     .order('published_at', { ascending: false })
     .limit(lim)
@@ -245,7 +251,7 @@ export async function fetchSponsoredNews(countryCode) {
 export async function fetchFlaggedNews(countryCode) {
   const buildQuery = (lim) => supabase
     .from('news')
-    .select('*')
+    .select(LIST_COLUMNS)
     .in('gemini_verdict', ['fake', 'misleading'])
     .order('published_at', { ascending: false })
     .limit(lim)
@@ -261,7 +267,7 @@ export async function fetchFlaggedNews(countryCode) {
 export async function fetchAllNews(countryCode) {
   const buildQuery = (lim) => supabase
     .from('news')
-    .select('id, title, description, category, country, country_code, image, source_label, source_count, bias_left, bias_center, bias_right, bias_label, gemini_verdict, gemini_confidence, score_factual, score_source_div, score_transparency, score_independence, veracity, sponsored_flag, published_at')
+    .select(LIST_COLUMNS)
     .order('published_at', { ascending: false })
     .limit(lim)
 
@@ -275,7 +281,7 @@ export async function fetchAllNews(countryCode) {
  * Respaldado por idx_news_country_published (country_code, published_at DESC).
  * Se usa en la vista "Todas las Noticias": carga bajo demanda al pulsar "Cargar más".
  */
-const PAGE_COLUMNS = 'id, title, description, category, country, country_code, image, source_label, source_count, bias_left, bias_center, bias_right, bias_label, gemini_verdict, gemini_confidence, score_factual, score_source_div, score_transparency, score_independence, veracity, sponsored_flag, published_at'
+const PAGE_COLUMNS = LIST_COLUMNS
 
 export async function fetchNewsPage(countryCode = 'ALL', offset = 0, limit = 48) {
   let query = supabase
@@ -292,7 +298,7 @@ export async function fetchNewsPage(countryCode = 'ALL', offset = 0, limit = 48)
 export async function fetchNewsByCategory(pattern, countryCode, limit = 12) {
   const buildQuery = (lim) => supabase
     .from('news')
-    .select('id, title, description, category, country, country_code, image, source_label, source_count, bias_left, bias_center, bias_right, bias_label, gemini_verdict, gemini_confidence, score_factual, score_source_div, score_transparency, score_independence, veracity, sponsored_flag, published_at')
+    .select(LIST_COLUMNS)
     .ilike('category', `%${pattern}%`)
     .order('published_at', { ascending: false })
     .limit(lim)

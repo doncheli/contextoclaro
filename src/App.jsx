@@ -17,6 +17,7 @@ import BottomNav from './components/BottomNav'
 import ScoreBadge from './components/ScoreBadge'
 import GeminiBadge from './components/GeminiBadge'
 import BreakingBanner from './components/BreakingBanner'
+import EmergencyBanner from './components/EmergencyBanner'
 
 /* ═══════════════ LAZY-LOADED COMPONENTS ═══════════════ */
 // Estos chunks solo bajan cuando el usuario navega a esa vista.
@@ -2165,6 +2166,9 @@ export default function App() {
     <div className="gradient-bg" lang="es">
       <a href="#main-content" className="skip-link">Saltar al contenido principal</a>
       <Header onLogoClick={() => { setSearchQuery(null); closeArticle() }} {...headerProps} />
+
+      {/* Banner de emergencia — terremoto: registro de desaparecidos */}
+      <EmergencyBanner />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
         <p className="text-sm sm:text-base font-heading font-semibold tracking-wide">

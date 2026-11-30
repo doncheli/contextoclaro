@@ -770,7 +770,16 @@ function SourcesPanel({ sources, isOpen, onClose }) {
 
 export default function ArticleView({ newsId, allNews, onClose, onSelectNews }) {
   const [showSources, setShowSources] = useState(false)
+  const [lightbox, setLightbox] = useState(null) // { src, caption } | null
   const startTimeRef = useRef(Date.now())
+
+  // Cerrar el lightbox con la tecla Escape
+  useEffect(() => {
+    if (!lightbox) return
+    const onKey = (e) => { if (e.key === 'Escape') setLightbox(null) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [lightbox])
 
   const newsFromList = allNews.find(n => n.id === newsId)
   const { data: detail, loading, error } = useArticleDetail(newsId)
@@ -980,13 +989,23 @@ export default function ArticleView({ newsId, allNews, onClose, onSelectNews }) 
                   if (b.kind === 'image') {
                     return (
                       <figure key={i} className="my-6 -mx-2 sm:mx-0">
-                        <img
-                          src={b.url}
-                          alt={b.alt || b.caption || ''}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-auto rounded-xl border border-border shadow-sm"
-                        />
+                        <button
+                          type="button"
+                          onClick={() => setLightbox({ src: b.url, caption: b.caption || '' })}
+                          className="block w-full cursor-zoom-in group relative"
+                          aria-label="Ampliar imagen"
+                        >
+                          <img
+                            src={b.url}
+                            alt={b.alt || b.caption || ''}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-auto rounded-xl border border-border shadow-sm transition-transform group-hover:scale-[1.01]"
+                          />
+                          <span className="absolute top-2 right-2 bg-black/55 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                          </span>
+                        </button>
                         {b.caption && (
                           <figcaption className="text-[11px] sm:text-xs text-text-muted italic mt-2 px-1 leading-snug">
                             {b.caption}
@@ -1144,6 +1163,36 @@ export default function ArticleView({ newsId, allNews, onClose, onSelectNews }) 
 
       {/* Sources panel */}
       <SourcesPanel sources={detail.sources} isOpen={showSources} onClose={() => setShowSources(false)} />
+
+      {/* Lightbox — ampliar imágenes/infografías al hacer clic */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/90 flex flex-col items-center justify-center p-4 cursor-zoom-out"
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setLightbox(null) }}
+            className="absolute top-4 right-4 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full p-2"
+            aria-label="Cerrar"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <img
+            src={lightbox.src}
+            alt={lightbox.caption || ''}
+            className="max-w-full max-h-[88vh] w-auto h-auto object-contain rounded-lg shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+          {lightbox.caption && (
+            <p className="text-white/70 text-xs sm:text-sm italic mt-3 max-w-2xl text-center px-4">
+              {lightbox.caption}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   )
 }

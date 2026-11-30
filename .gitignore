@@ -43,3 +43,10 @@ scripts/
 *.sw?
 .vercel
 docs/guion-video-contexto-claro.md
+
+# Sensibles — NO commitear
+android/keystore/
+scripts/backups/
+n8n/
+.dc/
+supabase/.temp/

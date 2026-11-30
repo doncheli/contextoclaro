@@ -4,8 +4,10 @@ import { trackAdImpression } from '../lib/analytics'
 // Google AdSense Publisher ID — replace with your real ID
 const ADSENSE_PUB_ID = 'ca-pub-8704878719669732'
 
-// AdSense account connected
-const ADS_ENABLED = true
+// AdSense DESACTIVADO: la monetización no fue aprobada por AdSense. Con esto todos los
+// <AdBanner> rinden null y loadAdSenseScript() no hace nada. El <script> de pagead2 también
+// se eliminó de index.html. Para reactivar en el futuro: poner true y restaurar el script.
+const ADS_ENABLED = false
 
 /**
  * AdBanner — Non-invasive ad placements for Contexto Claro

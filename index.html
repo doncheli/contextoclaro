@@ -21,7 +21,6 @@
     <link rel="preconnect" href="https://wsrv.nl" crossorigin />
     <link rel="dns-prefetch" href="https://pbs.twimg.com" />
     <link rel="dns-prefetch" href="https://video.twimg.com" />
-    <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
     <link rel="dns-prefetch" href="https://www.google.com" />
 
     <!-- Open Graph -->
@@ -100,7 +99,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <title>Contexto Claro — Filtramos el ruido. Entregamos la verdad.</title>
-    <!-- 3rd party scripts (AdSense + GA) cargados DESPUÉS de load + idle para no bloquear FCP/TBT -->
+    <!-- AdSense eliminado: la monetización no fue aprobada. Se quitó el <script> de pagead2
+         para no cargar nada de Google Ads (ahorra egress y peticiones). -->
+    <!-- GA cargado DESPUÉS de la primera interacción o a los 4s para no bloquear FCP/TBT -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -116,12 +117,7 @@
             gtag('js', new Date());
             gtag('config', 'G-PSMG5L90D1');
           };
-          // AdSense
-          var ad = document.createElement('script');
-          ad.async = true;
-          ad.crossOrigin = 'anonymous';
-          ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8704878719669732';
-          document.head.appendChild(ad);
+          // (AdSense ya se carga estático en el <head> — ver arriba.)
         });
       }
       // Cargar AdSense/GA en la PRIMERA interacción del usuario, o a los 4s como
